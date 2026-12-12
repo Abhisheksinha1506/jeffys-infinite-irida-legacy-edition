@@ -1,5 +1,7 @@
 # Jeffy's Infinite Irida: Legacy Edition — Tribute
 
+![Concept art: Two felt puppets duel on stage as glowing arrows stream between them in a violet storm of sound.](docs/concept-art.svg)
+
 A playable Friday-Night-Funkin'-style rhythm game tribute to **Jeffy's
 Infinite Irida: Legacy Edition** — an in-development modpack for the
 Codename Engine. The archive preserves the modpack's complete data:
