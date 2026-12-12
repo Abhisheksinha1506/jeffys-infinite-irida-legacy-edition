@@ -1,4 +1,4 @@
-# Build Plan — JII: Stage Edition Tribute
+# Build Plan — Puppet Beat Duel
 
 No compiled build; data/scripts/charts/ assets only. Docs decode: 2 songs (Violet Static 124BPM/~91s, Overgrowth 190BPM/~416s), Hard-only charts, strumline0=opponent CPU auto-hit, strumline1=player, warning->devmenu->play flow, health/combo rhythm rules per engine defaults.
 

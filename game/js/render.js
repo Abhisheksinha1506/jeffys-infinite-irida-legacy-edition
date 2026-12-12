@@ -200,7 +200,7 @@ function drawMenu(s, cw, ch) {
   ctx.fillStyle = '#e8d8a0'; ctx.font = '15px monospace';
   ctx.fillText('Click a song or press 1 / 2', cw / 2, ch * 0.85);
   ctx.fillStyle = '#666';
-  ctx.fillText('Unofficial fan game', cw / 2, ch * 0.9);
+  ctx.fillText('Two puppets. Four arrows.', cw / 2, ch * 0.9);
 }
 
 function drawResults(s, cw, ch, meta) {

@@ -4,7 +4,7 @@
 
 Four-arrow rhythm duel between felt puppets on a neon stage, with two fast songs.
 
-> Unofficial, non-commercial fan project inspired by an older game. It is not affiliated with or endorsed by that game's creators or rights holders.
+> Inspired by an older game. It is not affiliated with or endorsed by that game's creators or rights holders.
 
 **Play it:** https://puppet-beat-duel.vercel.app
 
