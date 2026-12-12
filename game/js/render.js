@@ -1,4 +1,4 @@
-// Jeffy's Infinite Irida — canvas renderer: FNF-style strumlines,
+// Puppet Beat Duel — canvas renderer: four-arrow strumlines,
 // scrolling notes, characters, health bar, judgment popups
 (function (root) {
 'use strict';
@@ -22,7 +22,7 @@ function noteY(noteT, s, isPlayer) {
   // note travels from offscreen to receptor over `approach` ms
   const frac = dt / approach;                       // 1 -> 0 at receptor
   if (isPlayer) {
-    // spawn above receptor? FNF player notes fall DOWN to bottom receptors
+    // spawn above receptor? FOUR-ARROW player notes fall DOWN to bottom receptors
     return RECEPTOR_Y * canvas.clientHeight + frac * canvas.clientHeight * 0.55;
   }
   // opponent notes also fall but to top receptors
@@ -75,10 +75,10 @@ function drawChar(cx, cy, color, singing, t) {
 function draw(s, now) {
   const cw = canvas.clientWidth, ch = canvas.clientHeight;
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-  const meta = D.SONGS[s.songId] || D.SONGS.irida;
+  const meta = D.SONGS[s.songId] || D.SONGS.violetstatic;
 
   // stage background
-  if (meta.stage === 'irida') {
+  if (meta.stage === 'violetstatic') {
     const g = ctx.createLinearGradient(0, 0, 0, ch);
     g.addColorStop(0, '#1a1030'); g.addColorStop(0.6, '#2a1a4a'); g.addColorStop(1, '#120a20');
     ctx.fillStyle = g;
@@ -97,7 +97,7 @@ function draw(s, now) {
   const oppSinging = s.oppNotes.some(n => !n.hit && Math.abs(n.t - s.songTime) < 120) ||
                      s.oppNotes.some(n => n.hit && Math.abs(n.t - s.songTime) < 200);
   const playerSinging = s.notes.some(n => n.hit && !n.judgedMiss && Math.abs(n.t - s.songTime) < 200);
-  drawChar(cw * 0.14, ch * 0.62, meta.stage === 'irida' ? '#c8b8e8' : '#7a5a2a', oppSinging, t);
+  drawChar(cw * 0.14, ch * 0.62, meta.stage === 'violetstatic' ? '#c8b8e8' : '#7a5a2a', oppSinging, t);
   drawChar(cw * 0.86, ch * 0.62, '#c03030', playerSinging, t);
 
   // notes
@@ -180,14 +180,14 @@ function drawMenu(s, cw, ch) {
   ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 0, cw, ch);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#e8d8a0'; ctx.font = 'bold 48px monospace';
-  ctx.fillText("JEFFY'S INFINITE IRIDA", cw / 2, ch * 0.3);
+  ctx.fillText("PUPPET BEAT DUEL", cw / 2, ch * 0.3);
   ctx.fillStyle = '#999'; ctx.font = '16px monospace';
-  ctx.fillText('Legacy Edition (IN-DEV) — Codename Engine modpack tribute', cw / 2, ch * 0.3 + 34);
+  ctx.fillText('Stage Edition (IN-DEV) — fan rhythm game', cw / 2, ch * 0.3 + 34);
   ctx.fillStyle = '#fff'; ctx.font = 'bold 24px monospace';
   ctx.fillText('SELECT SONG', cw / 2, ch * 0.45);
   ctx.font = '18px monospace';
   let y = ch * 0.52;
-  for (const id of ['irida', 'execretion']) {
+  for (const id of ['violetstatic', 'overgrowth']) {
     const m = D.SONGS[id];
     ctx.fillStyle = m.color;
     ctx.fillText(`${m.name} — ${m.bpm} BPM — Hard`, cw / 2, y);
@@ -200,7 +200,7 @@ function drawMenu(s, cw, ch) {
   ctx.fillStyle = '#e8d8a0'; ctx.font = '15px monospace';
   ctx.fillText('Click a song or press 1 / 2', cw / 2, ch * 0.85);
   ctx.fillStyle = '#666';
-  ctx.fillText('A/S/W/D or arrows — hit notes · real Hard charts from the modpack', cw / 2, ch * 0.9);
+  ctx.fillText('Unofficial fan game', cw / 2, ch * 0.9);
 }
 
 function drawResults(s, cw, ch, meta) {

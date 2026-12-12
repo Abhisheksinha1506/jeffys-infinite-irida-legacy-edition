@@ -1,6 +1,6 @@
 # TODO
 
-- [x] Real Hard charts converted (irida 132p/96o, execretion 1589p/1447o)
+- [x] Real Hard charts converted (violet static 132p/96o, overgrowth 1589p/1447o)
 - [x] Rhythm sim: hit windows, combo, health, miss, CPU auto-hit, results
 - [x] Renderer: strumlines, notes, characters, health bar, judgments
 - [x] Procedural audio clock (WebAudio kick/hat/bass at song BPM)

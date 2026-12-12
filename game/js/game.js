@@ -1,4 +1,4 @@
-// Jeffy's Infinite Irida — shell: menu, input, procedural audio clock
+// Puppet Beat Duel — shell: menu, input, procedural audio clock
 (function () {
 'use strict';
 const SIM = window.JII_SIM;
@@ -81,14 +81,14 @@ window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (s.scene === 'menu') {
     loop.audioDone = false;
-    if (k === '1' || k === '2') beginSong(k === '1' ? 'irida' : 'execretion');
-    if (e.key === 'Enter') beginSong('irida');
+    if (k === '1' || k === '2') beginSong(k === '1' ? 'violetstatic' : 'overgrowth');
+    if (e.key === 'Enter') beginSong('violetstatic');
     return;
   }
   if (s.scene === 'results' || s.scene === 'fail') {
     if (e.key === 'Enter') { s.scene = 'menu'; stopAudio(); }
-    if (k === '1') beginSong('irida');
-    if (k === '2') beginSong('execretion');
+    if (k === '1') beginSong('violetstatic');
+    if (k === '2') beginSong('overgrowth');
     return;
   }
   const dir = KEYMAP[k];
@@ -105,8 +105,8 @@ canvas.addEventListener('mousedown', e => {
   const y = e.clientY - r.top;
   const ch = canvas.clientHeight;
   // song rows at ~52% and ~59% height
-  if (y > ch * 0.48 && y < ch * 0.56) beginSong('irida');
-  else if (y > ch * 0.59 && y < ch * 0.67) beginSong('execretion');
+  if (y > ch * 0.48 && y < ch * 0.56) beginSong('violetstatic');
+  else if (y > ch * 0.59 && y < ch * 0.67) beginSong('overgrowth');
 });
 
 function loop() {

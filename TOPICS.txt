@@ -1,5 +1,7 @@
-rhythm-game
-music-game
-fnf
 game
-tribute
+music-game
+rhythm-game
+fan-game
+browser-game
+html5-canvas
+javascript

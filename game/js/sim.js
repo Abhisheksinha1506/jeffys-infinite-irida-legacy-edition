@@ -1,4 +1,4 @@
-// Jeffy's Infinite Irida — simulation core (headless-testable)
+// Puppet Beat Duel — simulation core (headless-testable)
 // Rhythm rules: notes resolve by |songTime - note.time| windows;
 // misses drain health, hits restore it; opponent strumline is CPU
 // auto-hit (per ai-and-behavior doc). Song end -> results/fail.
@@ -60,7 +60,7 @@ function press(s, dirId) {
     judge(s, perfect ? 'perfect' : 'good');
     return perfect ? 'perfect' : 'good';
   }
-  // stray press = small penalty? FNF doesn't penalize stray taps much; keep combo-safe
+  // stray press = small penalty? FOUR-ARROW doesn't penalize stray taps much; keep combo-safe
   return 'none';
 }
 

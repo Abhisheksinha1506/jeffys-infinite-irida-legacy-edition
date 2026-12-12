@@ -1,4 +1,4 @@
-// Jeffy's Infinite Irida — headless smoke test
+// Puppet Beat Duel — headless smoke test
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -14,15 +14,15 @@ let pass = 0, fail = 0;
 function ok(c, n) { if (c) { pass++; console.log('  ok', n); } else { fail++; console.log('  FAIL', n); } }
 
 // 1. charts loaded — real data
-ok(!!CH.irida && !!CH.execretion, 'both song charts present');
-ok(CH.irida.player.length === 132 && CH.irida.opponent.length === 96, 'irida counts 132/96');
-ok(CH.execretion.player.length === 1589 && CH.execretion.opponent.length === 1447, 'execretion counts 1589/1447');
-ok(D.SONGS.irida.bpm === 124 && D.SONGS.execretion.bpm === 190, 'bpm meta correct');
+ok(!!CH.violetstatic && !!CH.overgrowth, 'both song charts present');
+ok(CH.violetstatic.player.length === 132 && CH.violetstatic.opponent.length === 96, 'violet static counts 132/96');
+ok(CH.overgrowth.player.length === 1589 && CH.overgrowth.opponent.length === 1447, 'overgrowth counts 1589/1447');
+ok(D.SONGS.violetstatic.bpm === 124 && D.SONGS.overgrowth.bpm === 190, 'bpm meta correct');
 
 // 2. menu -> load song
 const s = SIM.newGame();
 ok(s.scene === 'menu', 'starts at menu');
-ok(SIM.loadSong(s, 'irida'), 'loadSong irida');
+ok(SIM.loadSong(s, 'violetstatic'), 'loadSong violet static');
 ok(s.scene === 'play' && s.notes.length === 132 && s.songTime === -1200, 'play state, 132 notes');
 ok(s.notes.every(n => n.t >= 30000), 'player notes start at 30s (intro)');
 
@@ -51,7 +51,7 @@ const r = SIM.press(s, wrongDir);
 ok(['perfect','good','none'].includes(r), 'wrong-lane press handled');
 
 // 6. health fail
-const s2 = SIM.newGame(); SIM.loadSong(s2, 'irida');
+const s2 = SIM.newGame(); SIM.loadSong(s2, 'violetstatic');
 s2.health = 1;
 // force a miss
 s2.songTime = s2.notes[0].t + D.TIMING.missLate + 10;
@@ -59,13 +59,13 @@ SIM.update(s2, 1);
 ok(s2.scene === 'fail', 'health depletion -> fail scene');
 
 // 7. CPU opponent auto-hit
-const s3 = SIM.newGame(); SIM.loadSong(s3, 'irida');
+const s3 = SIM.newGame(); SIM.loadSong(s3, 'violetstatic');
 s3.songTime = 61000; // past first opp notes at 60000
 SIM.update(s3, 1);
 ok(s3.oppNotes.filter(n => n.hit).length > 0, 'opponent notes auto-hit by CPU');
 
 // 8. song end -> results
-const s4 = SIM.newGame(); SIM.loadSong(s4, 'irida');
+const s4 = SIM.newGame(); SIM.loadSong(s4, 'violetstatic');
 // hit every note perfectly to survive
 let idx = 0;
 for (const n of s4.notes) {
@@ -82,10 +82,10 @@ ok(s4.counts.miss === 0 && s4.combo === s4.notes.length, 'flawless run: no misse
 const rank = SIM.rank(s4);
 ok(['S','A','B','C'].includes(rank), 'rank computed: ' + rank);
 
-// 9. execretion loads (big chart)
+// 9. overgrowth loads (big chart)
 const s5 = SIM.newGame();
-ok(SIM.loadSong(s5, 'execretion'), 'loadSong execretion');
-ok(s5.notes.length === 1589, 'execretion note count');
+ok(SIM.loadSong(s5, 'overgrowth'), 'loadSong overgrowth');
+ok(s5.notes.length === 1589, 'overgrowth note count');
 
 // 10. accuracy/rank math
 ok(SIM.accuracy(s4) > 0.99, 'flawless accuracy ~1.0 (' + SIM.accuracy(s4).toFixed(3) + ')');
